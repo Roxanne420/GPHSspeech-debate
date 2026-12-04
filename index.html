@@ -1,218 +1,228 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Guilford Park Chronicle | GPHS Speech & Debate</title>
-  <meta name="description" content="The Guilford Park Chronicle: Official newspaper and Maryland Tabroom tournament docket for the Guilford Park High School Speech & Debate Club." />
+  <meta name="description" content="Official editorial journal and Maryland Tabroom docket for the Guilford Park High School Speech & Debate Club." />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="paper-sheet">
-    <!-- NEWSPAPER HEADER WITH EARS -->
-    <header class="newspaper-header">
-      <div class="header-ears">
-        <div class="ear-box">
-          <strong>LATE CITY EDITION</strong>
-          <span>Jessup, Howard County, MD</span>
-          <span>BCFL &amp; NSDA Circuit</span>
-        </div>
-        <div class="title-block">
-          <div class="motto">“All the Arguments Fit to Debate”</div>
-          <h1>The Guilford Park Chronicle</h1>
-          <div class="sub-banner">OFFICIAL BROADSHEET OF GPHS SPEECH &amp; DEBATE</div>
-        </div>
-        <div class="ear-box">
-          <strong>PRICE: FREE</strong>
-          <span>Co-Owners: D. Nebot &amp; M. Herman</span>
-          <span>Advisor: Mr. Robinson</span>
-        </div>
-      </div>
+  <div class="slate-glow"></div>
 
-      <div class="dateline-bar">
-        <span>VOL. IV • NO. 12</span>
-        <span id="liveDate">JESSUP, MARYLAND</span>
-        <span>IG: @GPHS_SPEECHANDDEBATE</span>
-      </div>
-    </header>
-
-    <nav class="section-nav">
-      <a href="#frontpage">Front Page</a>
-      <a href="#maryland-docket">Maryland Tabroom Docket</a>
-      <a href="#events">Divisions</a>
-      <a href="#timer">Round Clock</a>
-      <a href="#masthead">Masthead &amp; Classifieds</a>
-      <button class="edition-btn" id="themeToggle">Switch to Newsprint</button>
-    </nav>
-    <!-- BREAKING CIRCUIT WIRE -->
-    <div class="wire-bar">
-      <span class="wire-tag">TABROOM WIRE</span>
-      <span>UPCOMING MD TOURNAMENT: BCFL #4 AT RESERVOIR HIGH SCHOOL (FULTON, MD) — DEC. 19, 2026 • CHECK TABROOM.COM FOR ENTRY DEADLINES</span>
+  <div class="editorial-frame">
+    <!-- TOP UTILITY BAR -->
+    <div class="top-strip">
+      <span>✦ GUILFORD PARK HIGH SCHOOL • JESSUP, MD</span>
+      <span id="liveDate">WINTER 2026–2027 EDITION</span>
+      <span>CO-OWNERS: D. NEBOT &amp; M. HERMAN</span>
     </div>
 
-    <main>
-      <!-- 3-COLUMN NEWSPAPER FRONT PAGE -->
-      <div id="frontpage" class="broadsheet-grid">
-        <!-- LEFT COLUMN -->
-        <div class="news-col">
-          <article class="story">
-            <span class="kicker">MARYLAND CIRCUIT REPORT</span>
-            <h3>Baltimore Catholic Forensic League Gears Up for Winter Slate</h3>
-            <div class="byline">By Denny Nebot &amp; Matthew Herman</div>
-            <p class="drop-cap">High school debaters across Howard County and central Maryland are preparing briefs for the winter leg of the Baltimore Catholic Forensic League (BCFL) season. Following fall stops at Marriotts Ridge, Calvert Hall, and Arundel, the circuit heads to Reservoir High School on December 19 before resuming in January and February.</p>
-            <blockquote class="pull-quote">“Every round on Tabroom is a chance for Guilford Park speakers to sharpen their rhetoric on the state stage.”</blockquote>
-            <p>All Guilford Park competitors must ensure their Tabroom.com student accounts are linked to our school roster prior to entry freezes.</p>
-          </article>
+    <!-- CLEAN EDITORIAL HEADER -->
+    <header class="site-header">
+      <a href="#" class="brand-mark">
+        <span class="sparkle">✦</span>
+        <span>The Guilford Park Chronicle</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#circuit">Maryland Circuit</a>
+        <a href="#divisions">Divisions</a>
+        <a href="#timer">Timer</a>
+        <a href="#roster">Join</a>
+        <a href="https://tabroom.com" target="_blank" class="nav-pill">Tabroom ↗</a>
+      </nav>
+    </header>
+    <!-- SPLIT HERO (Editorial Paper + Dark Glow Feature) -->
+    <section class="hero-grid">
+      <div class="hero-left">
+        <span class="eyebrow">GPHS SPEECH &amp; DEBATE • SPONSOR: MR. ROBINSON</span>
+        <h1>Where sharp arguments meet thoughtful speech.</h1>
+        <p>Welcome to Guilford Park High School’s Speech &amp; Debate journal. Follow upcoming Maryland Tabroom tournaments, explore competitive formats, and join our roster—no prior experience required.</p>
+        <div class="hero-actions">
+          <a href="#roster" class="btn-dark">Join the Team</a>
+          <a href="#circuit" class="btn-line">View MD Schedule</a>
         </div>
-
-        <!-- CENTER LEAD COLUMN -->
-        <div class="news-col lead-col">
-          <article class="story">
-            <span class="kicker">FEATURED HEADLINE • OPEN ENROLLMENT</span>
-            <h2>Panthers Take the Floor: GPHS Speech &amp; Debate Recruits New Voices for 2026–27</h2>
-            <div class="byline">From the Forensics Desk • Room [Insert Room #]</div>
-            <p class="drop-cap">With regional tournaments underway across Maryland and the D.C. metro area, Guilford Park High School’s Speech &amp; Debate Club is welcoming new members from all grade levels. Advised by Mr. Robinson and led by co-owners Denny Nebot and Matthew Herman, the team competes in Public Forum, Lincoln-Douglas, Congressional Debate, and Individual Speech.</p>
-            <p>No prior experience is required. Weekly club sessions cover case construction, cross-examination strategy, and live practice rounds using official NSDA time limits.</p>
-            <div class="story-actions">
-              <a href="#masthead" class="btn-ink">Join the Roster</a>
-              <a href="https://www.tabroom.com/index/index.mhtml?state=MD" target="_blank" class="btn-outline">MD Tabroom Portal ↗</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- RIGHT COLUMN: DISPATCH & EVENTS -->
-        <div class="news-col">
-          <div class="dispatch-box">
-            <h4>CLUB DISPATCH</h4>
-            <ul>
-              <li><strong>MEETINGS:</strong> [Day, e.g., Wednesdays @ 2:45 PM]</li>
-              <li><strong>CHAMBERS:</strong> Room [Insert Room #]</li>
-              <li><strong>SPONSOR:</strong> Mr. Robinson</li>
-              <li><strong>CO-OWNERS:</strong> Denny Nebot &amp; Matthew Herman</li>
-              <li><strong>INSTAGRAM:</strong> <a href="https://instagram.com" target="_blank">@gphs_speechanddebate</a></li>
-            </ul>
-          </div>
-
-          <article id="events" class="story" style="margin-top: 1.25rem;">
-            <span class="kicker">COMPETITION GUIDE</span>
-            <h3>Events on the Ballot</h3>
-            <div class="tabs mini-tabs">
-              <button class="tab-btn active" onclick="openTab(event, 'pf')">PF</button>
-              <button class="tab-btn" onclick="openTab(event, 'ld')">LD</button>
-              <button class="tab-btn" onclick="openTab(event, 'congress')">Congress</button>
-              <button class="tab-btn" onclick="openTab(event, 'speech')">Speech</button>
-            </div>
-            <div id="pf" class="event-panel active">
-              <strong>Public Forum (2v2):</strong> Partner debate on current events and policy resolutions. Great for beginners.
-            </div>
-            <div id="ld" class="event-panel">
-              <strong>Lincoln-Douglas (1v1):</strong> One-on-one philosophical and ethical value debate.
-            </div>
-            <div id="congress" class="event-panel">
-              <strong>Congressional Debate:</strong> Mock U.S. Congress—write bills, give 3-minute speeches, and debate legislation.
-            </div>
-            <div id="speech" class="event-panel">
-              <strong>Speech &amp; Interp:</strong> Original Oratory, Extemporaneous Speaking, and Dramatic/Humorous Interpretation.
-            </div>
-          </article>
+        <div class="hero-meta">
+          <div><span>MEETINGS</span><strong>[Day, e.g., Wednesdays @ 2:45 PM]</strong></div>
+          <div><span>CHAMBERS</span><strong>Room [Insert Room #]</strong></div>
+          <div><span>INSTAGRAM</span><strong><a href="https://instagram.com" target="_blank">@gphs_speechanddebate</a></strong></div>
         </div>
       </div>
-      <!-- SECTION II: UPCOMING MARYLAND TABROOM DEBATES -->
-      <section id="maryland-docket" class="newspaper-section">
-        <div class="section-banner">
-          <h2>UPCOMING MARYLAND &amp; REGIONAL DEBATES ON TABROOM</h2>
-          <span>2026–2027 SEASON DOCKET • VERIFY DEADLINES ON TABROOM.COM</span>
+
+      <!-- DARK CHARCOAL SPOTLIGHT BLOCK WITH RADIAL GLOW -->
+      <div class="hero-right-dark">
+        <div class="glow-orb"></div>
+        <div class="dark-card-content">
+          <span class="dark-tag">✦ NEXT MARYLAND TABROOM STOP</span>
+          <h2>BCFL #4 at Reservoir High School</h2>
+          <p>Fulton, MD • December 19, 2026. Open to GPHS competitors in Public Forum, Lincoln-Douglas, Student Congress, and Individual Speech.</p>
+          <a href="https://tabroom.com" target="_blank" class="btn-light">Open BCFL Circuit ↗</a>
         </div>
-
-        <div class="docket-grid">
-          <article class="docket-card">
-            <div class="docket-date">DEC 19, 2026</div>
-            <h4>BCFL #4 at Reservoir High School</h4>
-            <p class="docket-loc">Fulton, MD (Howard County) • In-Person</p>
-            <p>Local BCFL league tournament right down the road at Reservoir HS featuring Public Forum, Lincoln-Douglas, Student Congress, and Speech events.</p>
-            <a href="https://tabroom.com" target="_blank" class="docket-link">BCFL Tabroom Circuit ↗</a>
-          </article>
-
-          <article class="docket-card">
-            <div class="docket-date">JAN 23, 2027</div>
-            <h4>BCFL #5 Winter League Tournament</h4>
-            <p class="docket-loc">Maryland Host Site • In-Person</p>
-            <p>Mid-winter Baltimore Catholic Forensic League competition covering the January/February resolutions across all novice and varsity divisions.</p>
-            <a href="https://tabroom.com" target="_blank" class="docket-link">BCFL Tabroom Circuit ↗</a>
-          </article>
-
-          <article class="docket-card">
-            <div class="docket-date">FEB 20, 2027</div>
-            <h4>BCFL #6 at Centennial High School</h4>
-            <p class="docket-loc">Ellicott City, MD (Howard County) • In-Person</p>
-            <p>Final regular-season BCFL tournament hosted in Howard County at Centennial High School ahead of Metrofinals qualification.</p>
-            <a href="https://tabroom.com" target="_blank" class="docket-link">BCFL Tabroom Circuit ↗</a>
-          </article>
-
-          <article class="docket-card">
-            <div class="docket-date">MAR 13, 2027</div>
-            <h4>BCFL Metrofinals (NCFL Qualifier)</h4>
-            <p class="docket-loc">Loyola Blakefield • Towson, MD</p>
-            <p>Championship qualifying tournament determining Maryland’s representatives for the NCFL Grand National Tournament.</p>
-            <a href="https://www.tabroom.com/index/index.mhtml?state=MD" target="_blank" class="docket-link">All MD Tabroom Events ↗</a>
-          </article>
-        </div>
-      </section>
-
-      <!-- SECTION III: ROUND CHRONOMETER & CLASSIFIEDS -->
-      <div class="bottom-split">
-        <section id="timer" class="timer-press-box">
-          <span class="kicker">OFFICIAL TIMEKEEPER</span>
-          <h3>Round Chronometer</h3>
-          <div class="timer-presets">
-            <button class="preset-btn" onclick="setTimer(240, 'PF Speech (4:00)')">PF (4:00)</button>
-            <button class="preset-btn" onclick="setTimer(180, 'Crossfire / Prep (3:00)')">Prep (3:00)</button>
-            <button class="preset-btn" onclick="setTimer(120, 'Final Focus (2:00)')">Focus (2:00)</button>
-            <button class="preset-btn" onclick="setTimer(360, 'LD 1AC (6:00)')">LD 1AC (6:00)</button>
-          </div>
-          <div id="timerLabel" class="timer-label">PF Speech (4:00)</div>
-          <div class="timer-display" id="timerDisplay">04:00</div>
-          <div class="timer-controls">
-            <button class="btn-ink" onclick="startTimer()">Start</button>
-            <button class="btn-outline" onclick="pauseTimer()">Pause</button>
-            <button class="btn-outline" onclick="resetTimer()">Reset</button>
-          </div>
-        </section>
-
-        <!-- CLASSIFIEDS / JOIN BOX -->
-        <section id="masthead" class="classified-box">
-          <div class="classified-header">CLASSIFIEDS &amp; ROSTER INQUIRY</div>
-          <p class="classified-note"><strong>WANTED:</strong> GPHS Debaters &amp; Speakers. No experience needed. Fill out below or see Mr. Robinson.</p>
-          <form onsubmit="handleJoin(event)">
-            <input type="text" id="studentName" placeholder="Your Full Name" required />
-            <select id="grade">
-              <option>9th Grade (Freshman)</option>
-              <option>10th Grade (Sophomore)</option>
-              <option>11th Grade (Junior)</option>
-              <option>12th Grade (Senior)</option>
-            </select>
-            <select id="interest">
-              <option>Undecided — Brand New</option>
-              <option>Public Forum (2v2)</option>
-              <option>Lincoln-Douglas (1v1)</option>
-              <option>Congressional Debate</option>
-              <option>Speech &amp; Interp</option>
-            </select>
-            <button type="submit" class="btn-ink btn-full">Submit to Roster</button>
-            <p id="formFeedback" class="form-feedback"></p>
-          </form>
-        </section>
       </div>
-    </main>
+    </section>
 
-    <footer class="newspaper-footer">
-      <div><strong>THE GUILFORD PARK CHRONICLE</strong> • Co-Owners: Denny Nebot &amp; Matthew Herman • Faculty Sponsor: Mr. Robinson</div>
-      <div>Guilford Park High School • 8500 Ridgelys Run Rd, Jessup, MD 20794 • <a href="https://instagram.com" target="_blank">@gphs_speechanddebate</a></div>
+    <!-- DIVISIONS GRID (3-Column Editorial Cards like Reference) -->
+    <section id="divisions" class="grid-section">
+      <div class="section-top">
+        <h2>Competitive Divisions</h2>
+        <span>Select a category to read format details</span>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="openTab(event, 'pf')">Public Forum (2v2)</button>
+        <button class="tab-btn" onclick="openTab(event, 'ld')">Lincoln-Douglas (1v1)</button>
+        <button class="tab-btn" onclick="openTab(event, 'congress')">Congressional Debate</button>
+        <button class="tab-btn" onclick="openTab(event, 'speech')">Speech &amp; Interp</button>
+      </div>
+
+      <div id="pf" class="event-panel active">
+        <div class="panel-split">
+          <div>
+            <h3>Public Forum Debate</h3>
+            <p>Partner-based debate centered on current events and real-world policy questions. Topics rotate monthly, making PF ideal for beginners who enjoy teamwork, evidence research, and accessible persuasion.</p>
+          </div>
+          <div class="panel-dark-tile">
+            <span class="tile-icon">✦</span>
+            <strong>2 vs. 2 Format</strong>
+            <span>Current Events &amp; Policy</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="ld" class="event-panel">
+        <div class="panel-split">
+          <div>
+            <h3>Lincoln-Douglas Debate</h3>
+            <p>One-on-one clash of values, ethics, and political philosophy. Competitors defend both sides of a moral resolution using logical frameworks and real-world case studies.</p>
+          </div>
+          <div class="panel-dark-tile">
+            <span class="tile-icon">✦</span>
+            <strong>1 vs. 1 Format</strong>
+            <span>Ethics &amp; Value Philosophy</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="congress" class="event-panel">
+        <div class="panel-split">
+          <div>
+            <h3>Congressional Debate</h3>
+            <p>A legislative simulation modeled on the U.S. Congress. Students write and debate actual bills and resolutions in chambers of 12–20 peers using parliamentary procedure.</p>
+          </div>
+          <div class="panel-dark-tile">
+            <span class="tile-icon">✦</span>
+            <strong>Chamber Assembly</strong>
+            <span>Legislation &amp; 3-Min Speeches</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="speech" class="event-panel">
+        <div class="panel-split">
+          <div>
+            <h3>Speech &amp; Interpretation</h3>
+            <p>Individual public speaking and performance events, including Original Oratory, Extemporaneous Speaking, and Dramatic or Humorous Interpretation.</p>
+          </div>
+          <div class="panel-dark-tile">
+            <span class="tile-icon">✦</span>
+            <strong>Solo Showcase</strong>
+            <span>Oratory, Extemp &amp; Interp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- MARYLAND TABROOM DOCKET -->
+    <section id="circuit" class="grid-section">
+      <div class="section-top">
+        <h2>Upcoming Maryland Debates on Tabroom</h2>
+        <span>2026–2027 BCFL &amp; Regional Schedule</span>
+      </div>
+
+      <div class="cards-4">
+        <article class="journal-card">
+          <span class="card-date">DEC 19, 2026</span>
+          <h3>BCFL #4 at Reservoir High School</h3>
+          <p>Fulton, MD • Howard County league tournament across PF, LD, Congress, and Speech.</p>
+          <a href="https://tabroom.com" target="_blank" class="text-link">Tabroom Details ↗</a>
+        </article>
+
+        <article class="journal-card">
+          <span class="card-date">JAN 23, 2027</span>
+          <h3>BCFL #5 Winter League Meet</h3>
+          <p>Maryland Host Site • Mid-winter circuit tournament on new January/February topics.</p>
+          <a href="https://tabroom.com" target="_blank" class="text-link">Tabroom Details ↗</a>
+        </article>
+
+        <article class="journal-card">
+          <span class="card-date">FEB 20, 2027</span>
+          <h3>BCFL #6 at Centennial High School</h3>
+          <p>Ellicott City, MD • Final regular-season Howard County tournament before Metrofinals.</p>
+          <a href="https://tabroom.com" target="_blank" class="text-link">Tabroom Details ↗</a>
+        </article>
+
+        <article class="journal-card">
+          <span class="card-date">MAR 13, 2027</span>
+          <h3>BCFL Metrofinals (NCFL Qualifier)</h3>
+          <p>Loyola Blakefield, Towson, MD • State championship qualifier for Grand Nationals.</p>
+          <a href="https://tabroom.com" target="_blank" class="text-link">MD Tabroom Portal ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOTTOM SPLIT: DARK GLOW TIMER + ROSTER SIGNUP -->
+    <section id="timer" class="split-bottom">
+      <div class="timer-dark-box">
+        <div class="glow-orb"></div>
+        <span class="dark-tag">✦ PRACTICE ROUND CHRONOMETER</span>
+        <div class="timer-presets">
+          <button class="preset-btn" onclick="setTimer(240, 'PF Speech (4:00)')">PF 4:00</button>
+          <button class="preset-btn" onclick="setTimer(180, 'Crossfire / Prep (3:00)')">Prep 3:00</button>
+          <button class="preset-btn" onclick="setTimer(120, 'Final Focus (2:00)')">Focus 2:00</button>
+          <button class="preset-btn" onclick="setTimer(360, 'LD 1AC (6:00)')">LD 6:00</button>
+        </div>
+        <div id="timerLabel" class="timer-label">PF Speech (4:00)</div>
+        <div class="timer-display" id="timerDisplay">04:00</div>
+        <div class="timer-controls">
+          <button class="btn-light" onclick="startTimer()">Start</button>
+          <button class="btn-dark-outline" onclick="pauseTimer()">Pause</button>
+          <button class="btn-dark-outline" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+      <div id="roster" class="roster-box">
+        <span class="eyebrow">JOIN THE ROSTER</span>
+        <h3>Step up to the podium.</h3>
+        <p>Led by Co-Owners <strong>Denny Nebot</strong> &amp; <strong>Matthew Herman</strong>, with Faculty Sponsor <strong>Mr. Robinson</strong>.</p>
+        <form onsubmit="handleJoin(event)">
+          <input type="text" id="studentName" placeholder="Full Name" required />
+          <select id="grade">
+            <option>9th Grade (Freshman)</option>
+            <option>10th Grade (Sophomore)</option>
+            <option>11th Grade (Junior)</option>
+            <option>12th Grade (Senior)</option>
+          </select>
+          <select id="interest">
+            <option>Undecided — Brand New</option>
+            <option>Public Forum (2v2)</option>
+            <option>Lincoln-Douglas (1v1)</option>
+            <option>Congressional Debate</option>
+            <option>Speech &amp; Interp</option>
+          </select>
+          <button type="submit" class="btn-dark btn-full">Submit Interest</button>
+          <p id="formFeedback" class="form-feedback"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>✦ The Guilford Park Chronicle • Guilford Park High School, Jessup, MD</span>
+      <span>Co-Owners: Denny Nebot &amp; Matthew Herman • Sponsor: Mr. Robinson</span>
     </footer>
   </div>
   <script src="script.js"></script>
 </body>
 </html>
+
