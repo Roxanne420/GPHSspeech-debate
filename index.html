@@ -1,209 +1,848 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="linear">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Guilford Park Chronicle | GPHS Speech & Debate</title>
+  <title>GPHS Speech & Debate Club | Guilford Park High School</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-canvas: #08090A;
+      --bg-surface: #101114;
+      --bg-surface-elevated: #17191E;
+      --bg-header: rgba(8, 9, 10, 0.78);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-highlight: rgba(255, 255, 255, 0.18);
+      --text-primary: #F7F8F8;
+      --text-secondary: #8A8F98;
+      --text-muted: #5E626A;
+      --accent-primary: #5E6AD2;
+      --accent-hover: #717CE0;
+      --accent-glow: rgba(94, 106, 210, 0.22);
+      --success: #27AE60;
+      --warning: #F2994A;
+      --danger: #EB5757;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.45);
+      --win-bevel-out: none;
+      --win-bevel-in: none;
+    }
+
+    [data-theme="win95"] {
+      --bg-canvas: #008080;
+      --bg-surface: #C0C0C0;
+      --bg-surface-elevated: #DFDFDF;
+      --bg-header: #000080;
+      --border-hairline: #808080;
+      --border-highlight: #FFFFFF;
+      --text-primary: #000000;
+      --text-secondary: #222222;
+      --text-muted: #4A4A4A;
+      --accent-primary: #000080;
+      --accent-hover: #1084D0;
+      --accent-glow: transparent;
+      --success: #008000;
+      --warning: #808000;
+      --danger: #800000;
+      --font-sans: 'Tahoma', 'MS Sans Serif', 'Segoe UI', sans-serif;
+      --font-mono: 'Courier New', monospace;
+      --radius-sm: 0px;
+      --radius-md: 0px;
+      --radius-lg: 0px;
+      --shadow-card: 4px 4px 0px rgba(0, 0, 0, 0.45);
+      --win-bevel-out: inset -1px -1px #0A0A0A, inset 1px 1px #FFFFFF, inset -2px -2px #808080, inset 2px 2px #DFDFDF;
+      --win-bevel-in: inset -1px -1px #FFFFFF, inset 1px 1px #0A0A0A, inset -2px -2px #DFDFDF, inset 2px 2px #808080;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: #1c1e21;
-      color: #1a1b1c;
-      font-family: 'Space Grotesk', sans-serif;
-      line-height: 1.55;
-      padding: 2rem 1rem;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .glow-bg {
-      position: fixed; top: -10%; left: 50%; transform: translateX(-50%);
-      width: 80vw; height: 45vh; pointer-events: none; z-index: 0;
-      background: radial-gradient(circle, rgba(246,244,239,0.11) 0%, transparent 70%);
-    }
-    .sheet {
-      position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;
-      background: #f6f4ef; border: 1px solid #d5d0c5;
-      box-shadow: 0 28px 65px rgba(0,0,0,0.6);
+    [data-theme="linear"] body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 450px;
+      background: radial-gradient(ellipse at center, rgba(94, 106, 210, 0.16) 0%, rgba(16, 17, 20, 0) 72%);
+      pointer-events: none;
+      z-index: -1;
     }
     a { color: inherit; text-decoration: none; }
-    .top-bar {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-      padding: 0.6rem 2rem; background: #edeae2; border-bottom: 1px solid #d5d0c5;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: #5c5e61;
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    #theme-gate {
+      position: fixed; inset: 0; background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(14px); z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
     }
+    #theme-gate.hidden { display: none; }
+    .gate-box {
+      background: #101114; border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px; max-width: 680px; width: 100%; padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); color: #F7F8F8;
+      font-family: 'Inter', sans-serif;
+    }
+    .gate-badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: #8E99F3;
+      background: rgba(94, 106, 210, 0.15); border: 1px solid rgba(94, 106, 210, 0.35);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .gate-box h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .gate-box p { color: #8A8F98; font-size: 14px; margin-bottom: 24px; }
+    .gate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .gate-grid { grid-template-columns: 1fr; } }
+    .gate-choice {
+      background: #16181D; border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px; padding: 20px; text-align: left; cursor: pointer;
+      transition: all 0.2s ease; color: #F7F8F8;
+    }
+    .gate-choice:hover { border-color: #5E6AD2; background: #1B1E26; transform: translateY(-2px); }
+    .gate-choice.win95-preview {
+      background: #C0C0C0; color: #000000; border: none; border-radius: 0;
+      box-shadow: inset -1px -1px #0A0A0A, inset 1px 1px #FFFFFF, inset -2px -2px #808080, inset 2px 2px #DFDFDF;
+      font-family: 'Tahoma', sans-serif;
+    }
+    .gate-choice.win95-preview:hover { background: #CBCBCB; }
+    .gate-choice-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .gate-choice p { font-size: 13px; margin: 0; color: inherit; opacity: 0.85; }
+
     header {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 1rem; padding: 1.35rem 2rem; border-bottom: 1px solid #d5d0c5;
+      position: sticky; top: 0; z-index: 100; background: var(--bg-header);
+      border-bottom: 1px solid var(--border-hairline); backdrop-filter: blur(12px);
     }
-    .logo { font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; }
-    nav { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; font-size: 0.85rem; font-weight: 600; }
-    .nav-btn { border: 1px solid #1a1b1c; padding: 0.35rem 0.8rem; font-size: 0.78rem; }
-    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; border-bottom: 1px solid #d5d0c5; }
-    .hero-left { padding: 2.75rem 2.25rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .tag { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: #5c5e61; margin-bottom: 0.75rem; }
-    h1 { font-family: 'Barlow Condensed', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.12; margin-bottom: 1rem; }
-    .hero-left p { color: #55575a; margin-bottom: 1.5rem; }
-    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
-    .btn-dark { background: #202224; color: #f6f4ef; padding: 0.7rem 1.3rem; font-size: 0.82rem; font-weight: 600; border: none; cursor: pointer; display: inline-block; }
-    .btn-line { border: 1px solid #c8c3b8; padding: 0.7rem 1.3rem; font-size: 0.82rem; font-weight: 600; display: inline-block; }
-    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 1.2rem; border-top: 1px solid #d5d0c5; font-size: 0.8rem; }
-    .meta-grid span { display: block; font-size: 0.68rem; font-weight: 700; color: #5c5e61; }
-
-    .hero-dark {
-      position: relative; background: #202224; color: #f6f4ef; padding: 2.75rem 2.25rem;
-      display: flex; align-items: center; overflow: hidden;
+    [data-theme="win95"] header {
+      backdrop-filter: none; background: #C0C0C0; box-shadow: var(--win-bevel-out); border-bottom: none;
     }
-    .orb {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 320px; height: 320px; pointer-events: none;
-      background: radial-gradient(circle, rgba(246,244,239,0.16) 0%, transparent 70%);
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 12px var(--accent-primary); }
+    [data-theme="win95"] .brand-dot { border-radius: 0; box-shadow: none; background: #000080; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13px; color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--text-primary); }
+    @media (max-width: 780px) { .nav-links { display: none; } }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline); background: var(--bg-surface-elevated);
+      color: var(--text-primary); cursor: pointer; transition: all 0.16s ease;
+      box-shadow: var(--win-bevel-out);
     }
-    .hero-dark-inner { position: relative; z-index: 1; }
-    .hero-dark h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 400; line-height: 1.2; margin: 0.6rem 0 0.8rem; }
-    .hero-dark p { font-size: 0.9rem; opacity: 0.82; margin-bottom: 1.4rem; }
-    .btn-cream { background: #f6f4ef; color: #202224; padding: 0.65rem 1.2rem; font-size: 0.8rem; font-weight: 700; display: inline-block; border: none; cursor: pointer; }
-    .sec { padding: 2.5rem 2rem; border-bottom: 1px solid #d5d0c5; }
-    .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
-    .sec-head h2 { font-family: 'Fraunces', serif; font-size: 1.65rem; font-weight: 400; }
-    .sec-head span { font-size: 0.82rem; color: #5c5e61; }
+    .btn:hover { border-color: var(--border-highlight); background: rgba(255, 255, 255, 0.08); }
+    .btn-primary {
+      background: var(--accent-primary); border-color: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF; box-shadow: 0 1px 12px var(--accent-glow);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    [data-theme="win95"] .btn { background: #C0C0C0; color: #000000; border: none; box-shadow: var(--win-bevel-out); font-weight: 600; }
+    [data-theme="win95"] .btn:active { box-shadow: var(--win-bevel-in); transform: translate(1px, 1px); }
+    [data-theme="win95"] .btn-primary { background: #000080; color: #FFFFFF; }
 
-    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
-    .tab-btn { background: transparent; border: 1px solid #c8c3b8; color: #5c5e61; padding: 0.5rem 1rem; font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: #202224; color: #f6f4ef; border-color: #202224; }
-    .event-panel { display: none; border: 1px solid #d5d0c5; background: #edeae2; padding: 1.5rem; }
-    .event-panel.active { display: block; }
-    .event-panel h3 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .hero { padding: 64px 0 40px; text-align: center; }
+    [data-theme="win95"] .hero { padding: 32px 0 24px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px;
+      color: var(--text-secondary); background: var(--bg-surface);
+      border: 1px solid var(--border-hairline); padding: 5px 12px;
+      border-radius: 999px; margin-bottom: 20px; box-shadow: var(--win-bevel-out);
+    }
+    [data-theme="win95"] .pill { color: #000000; font-weight: 600; }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12;
+      margin-bottom: 16px; background: linear-gradient(180deg, #FFFFFF 0%, #A9AFB8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    [data-theme="win95"] .hero h1 { background: none; -webkit-text-fill-color: #FFFFFF; text-shadow: 2px 2px 0px #000000; letter-spacing: 0; }
+    .hero-sub { max-width: 640px; margin: 0 auto 28px; color: var(--text-secondary); font-size: 16px; }
+    [data-theme="win95"] .hero-sub { color: #FFFFFF; background: rgba(0, 0, 0, 0.25); padding: 8px 14px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 44px; }
 
-    .cards-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #d5d0c5; border: 1px solid #d5d0c5; }
-    .card { background: #f6f4ef; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 400; margin: 0.4rem 0 0.6rem; }
-    .card p { font-size: 0.86rem; color: #55575a; margin-bottom: 1rem; }
-    .link-ul { font-size: 0.8rem; font-weight: 700; border-bottom: 1px solid #1a1b1c; align-self: flex-start; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-card); position: relative;
+    }
+    [data-theme="win95"] .card { border: none; box-shadow: var(--win-bevel-out), var(--shadow-card); padding: 0; }
+    .win-titlebar { display: none; }
+    [data-theme="win95"] .win-titlebar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(90deg, #000080, #1084D0); color: #FFFFFF;
+      font-size: 12px; font-weight: 700; padding: 4px 8px; margin: 3px 3px 0 3px;
+    }
+    .win-controls { display: flex; gap: 2px; }
+    .win-ctrl-btn {
+      width: 16px; height: 14px; background: #C0C0C0; color: #000;
+      font-size: 10px; line-height: 12px; text-align: center; box-shadow: var(--win-bevel-out); font-weight: bold;
+    }
+    [data-theme="win95"] .card-body { padding: 20px; }
 
-    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .timer-box { position: relative; background: #202224; color: #f6f4ef; padding: 2.5rem 2rem; text-align: center; overflow: hidden; }
-    .presets, .controls { position: relative; z-index: 1; display: flex; gap: 0.45rem; justify-content: center; flex-wrap: wrap; }
-    .preset-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #f6f4ef; padding: 0.35rem 0.7rem; font-size: 0.76rem; cursor: pointer; }
-    .timer-num { position: relative; z-index: 1; font-family: 'Fraunces', serif; font-size: 3.5rem; margin: 0.5rem 0 1.2rem; }
-    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.35); color: #f6f4ef; padding: 0.65rem 1.2rem; font-size: 0.8rem; cursor: pointer; }
+    .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: left; }
+    @media (max-width: 900px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .info-value { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .info-note { font-size: 12px; color: var(--text-secondary); }
 
-    .join-box { padding: 2.5rem 2rem; }
-    .join-box h3 { font-family: 'Fraunces', serif; font-size: 1.65rem; font-weight: 400; margin-bottom: 0.4rem; }
-    .join-box input, .join-box select { width: 100%; padding: 0.65rem 0.8rem; margin-bottom: 0.65rem; background: #edeae2; border: 1px solid #d5d0c5; font-family: inherit; }
-    footer { padding: 1.2rem 2rem; background: #edeae2; border-top: 1px solid #d5d0c5; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: #5c5e61; }
+    section { padding: 48px 0; }
+    .section-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .section-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    [data-theme="win95"] .section-title { color: #FFFFFF; text-shadow: 2px 2px 0 #000000; letter-spacing: 0; }
+    .section-desc { font-size: 14px; color: var(--text-secondary); max-width: 650px; }
+    [data-theme="win95"] .section-desc { color: #E8F8F8; }
 
-    @media (max-width: 820px) { .hero, .bottom-grid, .meta-grid { grid-template-columns: 1fr; } }
+    .tourn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 900px) { .tourn-grid { grid-template-columns: 1fr; } }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+    .badge-tight { background: rgba(242, 153, 74, 0.15); color: #F2994A; border: 1px solid rgba(242, 153, 74, 0.35); }
+    .badge-ideal { background: rgba(39, 174, 96, 0.15); color: #2ECC71; border: 1px solid rgba(39, 174, 96, 0.35); }
+    [data-theme="win95"] .badge-tight { background: #FFFF00; color: #000000; border: 1px solid #000000; }
+    [data-theme="win95"] .badge-ideal { background: #008000; color: #FFFFFF; border: 1px solid #000000; }
+    .tourn-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .tourn-meta { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+    .tourn-details { font-size: 13px; color: var(--text-secondary); border-top: 1px solid var(--border-hairline); padding-top: 12px; margin-top: 12px; }
+    .logistics-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 800px) { .logistics-bar { grid-template-columns: 1fr; } }
+    .logistics-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .logistics-item p { font-size: 13px; color: var(--text-secondary); }
+    .tools-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .tools-grid { grid-template-columns: 1fr; } }
+    .timer-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .preset-btn {
+      font-size: 12px; padding: 5px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline); background: var(--bg-surface-elevated);
+      color: var(--text-secondary); cursor: pointer; box-shadow: var(--win-bevel-out);
+    }
+    .preset-btn.active { background: var(--accent-primary); color: #FFFFFF; border-color: var(--accent-primary); }
+    [data-theme="win95"] .preset-btn { color: #000000; border: none; }
+    [data-theme="win95"] .preset-btn.active { background: #000080; color: #FFFFFF; box-shadow: var(--win-bevel-in); }
+
+    .timer-screen {
+      background: #050607; border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 28px 16px; text-align: center; margin-bottom: 16px;
+    }
+    [data-theme="win95"] .timer-screen { background: #000000; border: none; box-shadow: var(--win-bevel-in); }
+    .timer-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #8A8F98; margin-bottom: 6px; }
+    [data-theme="win95"] .timer-label { color: #00FF00; }
+    .timer-digits { font-family: var(--font-mono); font-size: 54px; font-weight: 600; color: #F7F8F8; line-height: 1; }
+    [data-theme="win95"] .timer-digits { color: #00FF00; }
+    .timer-digits.warning { color: #F2994A; }
+    .timer-digits.expired { color: #EB5757; }
+    .timer-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+    .custom-time-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+    .custom-time-row input {
+      width: 64px; padding: 5px 8px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline); background: var(--bg-surface-elevated);
+      color: var(--text-primary); font-family: var(--font-mono); box-shadow: var(--win-bevel-in);
+    }
+    [data-theme="win95"] .custom-time-row input { background: #FFFFFF; color: #000000; border: none; }
+
+    .topic-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    select {
+      padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline);
+      background: var(--bg-surface-elevated); color: var(--text-primary); font-family: var(--font-sans);
+      font-size: 13px; box-shadow: var(--win-bevel-in);
+    }
+    [data-theme="win95"] select { background: #FFFFFF; color: #000000; border: none; }
+    .topic-box {
+      background: var(--bg-surface-elevated); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; min-height: 155px;
+      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--win-bevel-in);
+    }
+    [data-theme="win95"] .topic-box { background: #FFFFFF; color: #000000; border: none; }
+    .topic-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-primary); margin-bottom: 8px; }
+    .topic-text { font-size: 17px; font-weight: 600; line-height: 1.45; margin-bottom: 14px; }
+    .topic-angles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; border-top: 1px solid var(--border-hairline); padding-top: 12px; }
+    @media (max-width: 550px) { .topic-angles { grid-template-columns: 1fr; } }
+    .angle-col strong { display: block; margin-bottom: 2px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px);
+      z-index: 5000; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-window {
+      background: var(--bg-surface); border: 1px solid var(--border-highlight);
+      border-radius: var(--radius-lg); max-width: 780px; width: 100%; max-height: 86vh;
+      display: flex; flex-direction: column; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+    }
+    [data-theme="win95"] .modal-window { border: none; box-shadow: var(--win-bevel-out), 8px 8px 0 rgba(0, 0, 0, 0.5); }
+    .modal-header { padding: 18px 24px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; }
+    [data-theme="win95"] .modal-header { background: #000080; color: #FFFFFF; padding: 6px 10px; margin: 3px 3px 0 3px; border-bottom: none; }
+    .modal-body { padding: 24px; overflow-y: auto; font-size: 14px; line-height: 1.65; }
+    .guide-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .guide-section { display: none; }
+    .guide-section.active { display: block; }
+    .guide-block {
+      background: var(--bg-surface-elevated); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; box-shadow: var(--win-bevel-in);
+    }
+    [data-theme="win95"] .guide-block { background: #FFFFFF; border: none; }
+    .guide-block h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--accent-primary); }
+    .guide-block ul { padding-left: 18px; color: var(--text-secondary); }
+    .guide-block li { margin-bottom: 5px; }
+
+    footer { border-top: 1px solid var(--border-hairline); padding: 32px 0; margin-top: 40px; font-size: 13px; color: var(--text-secondary); }
+    [data-theme="win95"] footer { background: #C0C0C0; color: #000000; box-shadow: var(--win-bevel-out); border-top: none; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
   </style>
 </head>
 <body>
-  <div class="glow-bg"></div>
-  <div class="sheet">
-    <div class="top-bar">
-      <span>✦ GUILFORD PARK HIGH SCHOOL • JESSUP, MD</span>
-      <span>2026–2027 SEASON EDITION</span>
-      <span>CO-OWNERS: DENNY NEBOT &amp; MATTHEW HERMAN</span>
+  <div id="theme-gate" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
+    <div class="gate-box">
+      <span class="gate-badge">Guilford Park High School</span>
+      <h2 id="gate-heading">Choose Your Interface Mode</h2>
+      <p>Pick how you want to view the GPHS Speech &amp; Debate portal. You can switch between styles anytime in the top navigation bar.</p>
+      <div class="gate-grid">
+        <button class="gate-choice" onclick="selectTheme('linear')">
+          <div class="gate-choice-title">
+            <span>Linear Dark Mode</span>
+            <span>✦</span>
+          </div>
+          <p>Modern dark-mode UI with 1px hairline borders, subtle indigo glow, and glassmorphic navigation.</p>
+        </button>
+        <button class="gate-choice win95-preview" onclick="selectTheme('win95')">
+          <div class="gate-choice-title">
+            <span>Windows 95 Classic</span>
+            <span>[□]</span>
+          </div>
+          <p>Crisp, clean 1995 desktop workstation styling with beveled 3D windows, teal backdrop, and classic title bars.</p>
+        </button>
+      </div>
     </div>
-    <header>
-      <a href="#" class="logo">✦ The Guilford Park Chronicle</a>
-      <nav>
-        <a href="#circuit">MD Circuit</a>
-        <a href="#divisions">Divisions</a>
-        <a href="#timer">Timer</a>
-        <a href="#roster">Join</a>
-        <a href="https://tabroom.com" target="_blank" class="nav-btn">Tabroom ↗</a>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>GPHS Speech &amp; Debate</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tournaments">MD Tournaments</a>
+        <a href="#practice">Timer &amp; Topic Lab</a>
+        <a href="https://tabroom.com" target="_blank" rel="noopener">BCFL Tabroom ↗</a>
+        <a href="https://tabroom.com" target="_blank" rel="noopener">Tabroom.com ↗</a>
       </nav>
-    </header>
+      <div class="nav-actions">
+        <button class="btn" id="theme-toggle-btn" onclick="toggleTheme()">Switch to Win95</button>
+        <a href="mailto:guilfordparkspeechanddebate@gmail.com" class="btn btn-primary">Contact Club</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
     <section class="hero">
-      <div class="hero-left">
-        <div>
-          <span class="tag">GPHS SPEECH &amp; DEBATE • FACULTY SPONSOR: MR. ROBINSON</span>
-          <h1>Where sharp arguments meet thoughtful speech.</h1>
-          <p>Official journal of Guilford Park High School’s Speech &amp; Debate Club. Track upcoming Maryland Tabroom tournaments, explore event formats, and join our roster—no experience required.</p>
-          <div class="btn-row">
-            <a href="#roster" class="btn-dark">Join the Team</a>
-            <a href="#circuit" class="btn-line">View MD Schedule</a>
+      <div class="container">
+        <div class="pill">Guilford Park High School • Jessup, MD</div>
+        <h1>Speak Clearly. Argue Rigorously.<br>Compete Across Maryland.</h1>
+        <p class="hero-sub">
+          Official hub for the Guilford Park High School Speech &amp; Debate Club—practice rounds, tournament prep, Tabroom links, and live timers.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#practice" class="btn btn-primary">Open Practice Lab</a>
+          <a href="https://tabroom.com" target="_blank" rel="noopener" class="btn">View BCFL on Tabroom ↗</a>
+          <button class="btn" onclick="copyEmail()">Copy Club Email</button>
+        </div>
+
+        <div class="card">
+          <div class="win-titlebar">
+            <span>C:\GPHS\DEBATE\CLUB_INFO.EXE</span>
+            <div class="win-controls">
+              <span class="win-ctrl-btn">_</span>
+              <span class="win-ctrl-btn">□</span>
+              <span class="win-ctrl-btn">×</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="info-grid">
+              <div>
+                <div class="info-label">Weekly Meetings</div>
+                <div class="info-value">Thursdays, 2:30 – 3:30 PM</div>
+                <div class="info-note">Times may vary before tournaments</div>
+              </div>
+              <div>
+                <div class="info-label">Club Heads</div>
+                <div class="info-value">Matthew Herman &amp; Denny Nebot</div>
+                <div class="info-note">Student Leadership &amp; Practice Leads</div>
+              </div>
+              <div>
+                <div class="info-label">Faculty Supervisor</div>
+                <div class="info-value">Mr. Robinson</div>
+                <div class="info-note">GPHS Club Advisor</div>
+              </div>
+              <div>
+                <div class="info-label">Official Email</div>
+                <div class="info-value" style="font-size: 13px; word-break: break-all;">
+                  <a href="mailto:guilfordparkspeechanddebate@gmail.com" style="text-decoration: underline;">
+                    guilfordparkspeechanddebate@gmail.com
+                  </a>
+                </div>
+                <div class="info-note" id="copy-status">Click to email or use Copy button</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="meta-grid">
-          <div><span>MEETINGS</span><strong>[Day, e.g., Wednesdays @ 2:45 PM]</strong></div>
-          <div><span>CHAMBERS</span><strong>Room [Insert Room #]</strong></div>
-          <div><span>INSTAGRAM</span><strong><a href="https://instagram.com" target="_blank">@gphs_speechanddebate</a></strong></div>
-        </div>
       </div>
-      <div class="hero-dark">
-        <div class="orb"></div>
-        <div class="hero-dark-inner">
-          <span class="tag" style="color:rgba(246,244,239,0.7);">✦ NEXT MARYLAND TABROOM STOP</span>
-          <h2>BCFL #4 at Reservoir High School</h2>
-          <p>Fulton, MD • December 19, 2026. Open to GPHS competitors in Public Forum, Lincoln-Douglas, Student Congress, and Individual Speech.</p>
-          <a href="https://tabroom.com" target="_blank" class="btn-cream">Open BCFL Circuit ↗</a>
+    </section>
+    <section id="tournaments">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Upcoming Maryland Tournaments (2026–2027)</h2>
+            <p class="section-desc">
+              Based on the Baltimore Catholic Forensic League (BCFL) circuit serving Howard County schools. Planned around student homework loads, prep time, and low budget barriers.
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://mdspeechanddebate.org" target="_blank" rel="noopener" class="btn">BCFL Calendar ↗</a>
+            <a href="https://tabroom.com" target="_blank" rel="noopener" class="btn">MD Tabroom Portal ↗</a>
+          </div>
+        </div>
+
+        <div class="tourn-grid">
+          <div class="card">
+            <div class="win-titlebar">
+              <span>BCFL_4_RESERVOIR.TXT</span>
+              <div class="win-controls"><span class="win-ctrl-btn">×</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge badge-tight">Tight Prep Window (16 Days Away)</span>
+              <div class="tourn-title">BCFL #4 at Reservoir High School</div>
+              <div class="tourn-meta">
+                <span><strong>Date:</strong> Saturday, December 19, 2026</span>
+                <span><strong>Location:</strong> Fulton, MD (15 mins from GPHS)</span>
+                <span><strong>Events:</strong> PF, LD, Policy, Congress, Speech</span>
+              </div>
+              <div class="tourn-details">
+                <strong>Prep Reality Check:</strong> With only two Thursday meetings before Dec 19 and winter finals/busy schedules, this is best for returning debaters or low-prep events like <em>Impromptu</em> or <em>Student Congress</em>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="win-titlebar">
+              <span>BCFL_5_TARGET.TXT</span>
+              <div class="win-controls"><span class="win-ctrl-btn">×</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge badge-ideal">Best Target for Full Club</span>
+              <div class="tourn-title">BCFL #5 (January Regular Season)</div>
+              <div class="tourn-meta">
+                <span><strong>Date:</strong> Saturday, January 23, 2027</span>
+                <span><strong>Location:</strong> Central MD (Host TBD)</span>
+                <span><strong>Events:</strong> Novice &amp; Varsity PF, LD, Speech</span>
+              </div>
+              <div class="tourn-details">
+                <strong>Prep Reality Check:</strong> Gives the club <strong>7 weeks</strong> across winter break and January Thursdays to build cases, run mock rounds, and balance AP/honors coursework.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="win-titlebar">
+              <span>BCFL_6_CENTENNIAL.TXT</span>
+              <div class="win-controls"><span class="win-ctrl-btn">×</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge badge-ideal">Ideal Local Howard County Meet</span>
+              <div class="tourn-title">BCFL #6 at Centennial High School</div>
+              <div class="tourn-meta">
+                <span><strong>Date:</strong> Saturday, February 20, 2027</span>
+                <span><strong>Location:</strong> Ellicott City, MD (Howard County)</span>
+                <span><strong>Events:</strong> All Debate &amp; Speech Divisions</span>
+              </div>
+              <div class="tourn-details">
+                <strong>Prep Reality Check:</strong> Right in Howard County with minimal travel time and plenty of prep runway—ideal for first-time competitors before March Metros.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="win-titlebar">
+            <span>BUDGET_AND_LOGISTICS.SYS</span>
+            <div class="win-controls"><span class="win-ctrl-btn">×</span></div>
+          </div>
+          <div class="card-body">
+            <div class="logistics-bar">
+              <div class="logistics-item">
+                <h4>1. Minimal Financial Cost</h4>
+                <p>BCFL charges just a <strong>$10 school registration fee</strong> per tournament (with hardship waivers available). Because meets are local in Howard/Anne Arundel/Baltimore counties, there are no hotel or flight costs—just carpooling and lunch money.</p>
+              </div>
+              <div class="logistics-item">
+                <h4>2. Judge Requirement (Crucial!)</h4>
+                <p>To avoid missing-judge fines ($50–$100), schools must bring <strong>1 adult/parent judge per 3–4 PF/LD entries</strong> (or 1 per 4 speech entries). No prior experience needed—BCFL trains parents on-site and feeds them free meals.</p>
+              </div>
+              <div class="logistics-item">
+                <h4>3. Busy Student Strategy</h4>
+                <p>You don't need to attend every Saturday (8:00 AM – 4:30 PM). Pick <strong>one target tournament</strong> (Jan 23 or Feb 20), partner up in Public Forum to split research in half, and draft speeches during Thursday 2:30–3:30 sessions.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-
-    <section id="divisions" class="sec">
-      <div class="sec-head"><h2>Competitive Divisions</h2><span>Click a format to view details</span></div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="openTab(event,'pf')">Public Forum (2v2)</button>
-        <button class="tab-btn" onclick="openTab(event,'ld')">Lincoln-Douglas (1v1)</button>
-        <button class="tab-btn" onclick="openTab(event,'congress')">Congressional Debate</button>
-        <button class="tab-btn" onclick="openTab(event,'speech')">Speech &amp; Interp</button>
-      </div>
-      <div id="pf" class="event-panel active"><h3>Public Forum Debate (2v2)</h3><p>Partner debate on current events and policy resolutions. Topics rotate monthly, making PF ideal for beginners who enjoy teamwork and evidence research.</p></div>
-      <div id="ld" class="event-panel"><h3>Lincoln-Douglas Debate (1v1)</h3><p>One-on-one clash of values, ethics, and political philosophy using logical frameworks and real-world case studies.</p></div>
-      <div id="congress" class="event-panel"><h3>Congressional Debate</h3><p>Mock U.S. Congress—write bills, give 3-minute speeches, and debate legislation in chambers of 12–20 peers.</p></div>
-      <div id="speech" class="event-panel"><h3>Speech &amp; Interpretation</h3><p>Original Oratory, Extemporaneous Speaking, and Dramatic/Humorous Interpretation.</p></div>
-    </section>
-
-    <section id="circuit" class="sec">
-      <div class="sec-head"><h2>Upcoming Maryland Debates on Tabroom</h2><span>2026–2027 BCFL &amp; Regional Schedule</span></div>
-      <div class="cards-4">
-        <article class="card"><span class="tag">DEC 19, 2026</span><h3>BCFL #4 at Reservoir High School</h3><p>Fulton, MD • Howard County league tournament across PF, LD, Congress, and Speech.</p><a href="https://tabroom.com" target="_blank" class="link-ul">Tabroom Details ↗</a></article>
-        <article class="card"><span class="tag">JAN 23, 2027</span><h3>BCFL #5 Winter League Meet</h3><p>Maryland Host Site • Mid-winter circuit tournament on new Jan/Feb resolutions.</p><a href="https://tabroom.com" target="_blank" class="link-ul">Tabroom Details ↗</a></article>
-        <article class="card"><span class="tag">FEB 20, 2027</span><h3>BCFL #6 at Centennial High School</h3><p>Ellicott City, MD • Final regular-season Howard County meet before Metrofinals.</p><a href="https://tabroom.com" target="_blank" class="link-ul">Tabroom Details ↗</a></article>
-        <article class="card"><span class="tag">MAR 13, 2027</span><h3>BCFL Metrofinals (NCFL Qualifier)</h3><p>Loyola Blakefield, Towson, MD • State championship qualifier for Grand Nationals.</p><a href="https://tabroom.com" target="_blank" class="link-ul">MD Tabroom Portal ↗</a></article>
-      </div>
-    </section>
-
-    <div class="bottom-grid">
-      <section id="timer" class="timer-box">
-        <div class="orb"></div>
-        <span class="tag" style="color:rgba(246,244,239,0.7);">✦ PRACTICE ROUND CHRONOMETER</span>
-        <div class="presets">
-          <button class="preset-btn" onclick="setTimer(240,'PF Speech (4:00)')">PF 4:00</button>
-          <button class="preset-btn" onclick="setTimer(180,'Crossfire / Prep (3:00)')">Prep 3:00</button>
-          <button class="preset-btn" onclick="setTimer(120,'Final Focus (2:00)')">Focus 2:00</button>
-          <button class="preset-btn" onclick="setTimer(360,'LD 1AC (6:00)')">LD 6:00</button>
+    <section id="practice">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Debate Practice Lab</h2>
+            <p class="section-desc">
+              Run official tournament speech timings and generate practice resolutions during Thursday club meetings.
+            </p>
+          </div>
         </div>
-        <div id="timerLabel" style="position:relative;z-index:1;margin-top:1rem;font-size:0.8rem;opacity:0.75;">PF Speech (4:00)</div>
-        <div class="timer-num" id="timerDisplay">04:00</div>
-        <div class="controls">
-          <button class="btn-cream" onclick="startTimer()">Start</button>
-          <button class="btn-ghost" onclick="pauseTimer()">Pause</button>
-          <button class="btn-ghost" onclick="resetTimer()">Reset</button>
-        </div>
-      </section>
 
-      <section id="roster" class="join-box">
-        <span class="tag">JOIN THE ROSTER</span>
-        <h3>Step up to the podium.</h3>
-        <p style="font-size:0.9rem;color:#55575a;margin-bottom:1.1rem;">Co-Owners: <strong>Denny Nebot</strong> &amp; <strong>Matthew Herman</strong> • Sponsor: <strong>Mr. Robinson</strong></p>
-        <form onsubmit="handleJoin(event)">
-          <input type="text" id="studentName" placeholder="Full Name" required />
-          <select id="grade"><option>9th Grade</option><option>10th Grade</option><option>11th Grade</option><option>12th Grade</option></select>
-          <select id="interest"><option>Undecided — Brand New</option><option>Public Forum (2v2)</option><option>Lincoln-Douglas (1v1)</option><option>Congressional Debate</option><option>Speech &amp; Interp</option></select>
-          <button type="submit" class="btn-dark" style="width:100%;">Submit Interest</button>
-          <p id="formFeedback" style="margin-top:0.7rem;font-size:0.82rem;font-weight:700;"></p>
-        </form>
-      </section>
+        <div class="tools-grid">
+          <div class="card">
+            <div class="win-titlebar">
+              <span>DEBATE_TIMER.EXE</span>
+              <div class="win-controls"><span class="win-ctrl-btn">×</span></div>
+            </div>
+            <div class="card-body">
+              <div class="info-label">Official Speech Presets</div>
+              <div class="timer-presets" id="timer-presets">
+                <button class="preset-btn active" onclick="setPreset(240, 'PF Constructive / Rebuttal (4:00)', this)">PF 4:00</button>
+                <button class="preset-btn" onclick="setPreset(180, 'PF Crossfire / Summary (3:00)', this)">PF 3:00</button>
+                <button class="preset-btn" onclick="setPreset(120, 'PF Final Focus (2:00)', this)">PF 2:00</button>
+                <button class="preset-btn" onclick="setPreset(360, 'LD Affirmative Constructive (6:00)', this)">LD AC 6:00</button>
+                <button class="preset-btn" onclick="setPreset(420, 'LD Negative Constructive (7:00)', this)">LD NC 7:00</button>
+                <button class="preset-btn" onclick="setPreset(180, 'Prep Time Bank (3:00)', this)">Prep 3:00</button>
+              </div>
+              <div class="timer-screen">
+                <div class="timer-label" id="timer-mode-label">PF Constructive / Rebuttal (4:00)</div>
+                <div class="timer-digits" id="timer-display">04:00</div>
+              </div>
+              <div class="timer-controls">
+                <button class="btn btn-primary" id="start-pause-btn" onclick="toggleTimer()">Start</button>
+                <button class="btn" onclick="resetTimer()">Reset</button>
+              </div>
+              <div class="custom-time-row">
+                <label for="custom-min">Custom:</label>
+                <input type="number" id="custom-min" min="0" max="59" value="5" aria-label="Minutes"> min
+                <input type="number" id="custom-sec" min="0" max="59" value="0" aria-label="Seconds"> sec
+                <button class="btn" onclick="applyCustomTime()">Set</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="win-titlebar">
+              <span>TOPIC_GENERATOR.EXE</span>
+              <div class="win-controls"><span class="win-ctrl-btn">×</span></div>
+            </div>
+            <div class="card-body">
+              <div class="topic-controls">
+                <select id="topic-category" aria-label="Select Debate Format">
+                  <option value="pf">Public Forum (Policy &amp; Economics)</option>
+                  <option value="ld">Lincoln-Douglas (Values &amp; Ethics)</option>
+                  <option value="school">School, Tech &amp; Youth Policy</option>
+                  <option value="fun">Spar / Impromptu Warmups</option>
+                </select>
+                <button class="btn btn-primary" onclick="generateTopic()">Generate New Resolution</button>
+                <button class="btn" onclick="openGuideModal()">How to Structure &amp; Debate</button>
+              </div>
+              <div class="topic-box">
+                <div>
+                  <div class="topic-tag" id="topic-format-tag">Public Forum • Practice Resolution</div>
+                  <div class="topic-text" id="topic-resolution">
+                    Resolved: The United States federal government should substantially increase regulations on artificial intelligence development.
+                  </div>
+                </div>
+                <div class="topic-angles">
+                  <div class="angle-col">
+                    <strong style="color: var(--success);">Pro / Affirmative Angle:</strong>
+                    <span id="topic-pro">Prevents deepfake misinformation, algorithmic bias, and safety risks before deployment.</span>
+                  </div>
+                  <div class="angle-col">
+                    <strong style="color: var(--danger);">Con / Negative Angle:</strong>
+                    <span id="topic-con">Slows domestic innovation, hurts small startups, and cedes global tech leadership.</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-secondary);">
+                <span>Tip: Give each side 10 mins of prep, then run a 4-4-3-3-2-2 PF mini-round!</span>
+                <button class="btn" onclick="openGuideModal()">Open Full Debate Strategy Guide →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <strong id="guide-modal-title">GPHS Debate Handbook: Case Structure &amp; Round Strategy</strong>
+        <button class="btn" onclick="closeGuideModal()" style="padding: 3px 10px;">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-tabs">
+          <button class="preset-btn active" onclick="switchGuideTab('tab-case', this)">1. Building a Case</button>
+          <button class="preset-btn" onclick="switchGuideTab('tab-round', this)">2. Rebuttals &amp; Flowing</button>
+          <button class="preset-btn" onclick="switchGuideTab('tab-cx', this)">3. Crossfire &amp; Delivery</button>
+          <button class="preset-btn" onclick="switchGuideTab('tab-prep', this)">4. Busy-Student Prep</button>
+        </div>
+
+        <div class="guide-section active" id="tab-case">
+          <div class="guide-block">
+            <h4>Step 1: Hook &amp; Framework (30–45 Seconds)</h4>
+            <ul>
+              <li><strong>Hook:</strong> Start with a compelling statistic, real-world example, or principle that frames why the topic matters today.</li>
+              <li><strong>Definitions:</strong> Define any vague words in the resolution so your opponent can't twist them.</li>
+              <li><strong>Framework / Weighing Mechanism:</strong> Tell the judge <em>how</em> to decide the winner (e.g., "The side that saves the most lives," "Net economic benefit," or in LD, a <strong>Value</strong> like Justice paired with a <strong>Value Criterion</strong> like Protecting Individual Rights).</li>
+            </ul>
+          </div>
+          <div class="guide-block">
+            <h4>Step 2: Contentions Using C-W-I (Claim, Warrant, Impact)</h4>
+            <ul>
+              <li><strong>Claim (The Headline):</strong> A one-sentence declarative statement (e.g., <em>"Contention 1: Clean energy subsidies lower household electricity bills."</em>).</li>
+              <li><strong>Warrant (The Proof):</strong> Why is your claim true? Cite a credible source, study, or logical chain of cause-and-effect. Never leave a claim without a warrant.</li>
+              <li><strong>Impact (The "So What?"):</strong> Quantify why the judge should care. Connect your warrant to real human outcomes—dollars saved, jobs created, lives protected, or rights upheld.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-section" id="tab-round">
+          <div class="guide-block">
+            <h4>How to "Flow" (Take Debate Notes)</h4>
+            <ul>
+              <li>Use a legal pad or spreadsheet divided into vertical columns—one column per speech in the round.</li>
+              <li>Write down only <strong>short tags, numbers, and source names</strong>—never full sentences. Use arrows (→) to track which arguments get answered and which get dropped.</li>
+              <li><strong>Golden Rule of Flowing:</strong> If your opponent forgets to answer one of your arguments, point it out loudly to the judge! Unanswered arguments are considered "conceded" (true).</li>
+            </ul>
+          </div>
+          <div class="guide-block">
+            <h4>The 4-Step Rebuttal Formula (DR. MO)</h4>
+            <ul>
+              <li><strong>1. Signpost ("They say..."):</strong> Tell the judge exact location: <em>"On their second contention regarding healthcare costs..."</em></li>
+              <li><strong>2. Respond ("We say..."):</strong> Attack their warrant (outdated study, flawed logic) or prove the opposite happens.</li>
+              <li><strong>3. Turn (Optional Power Move):</strong> Show that their argument actually helps <em>your</em> side (e.g., <em>"Their policy doesn't create jobs—it actually causes layoffs"</em>).</li>
+              <li><strong>4. Weigh ("Therefore..."):</strong> Compare impacts directly: <em>"Even if they win a small short-term cost, our long-term impact is larger in magnitude and probability."</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-section" id="tab-cx">
+          <div class="guide-block">
+            <h4>Winning Crossfire / Cross-Examination</h4>
+            <ul>
+              <li><strong>Ask Short, Closed Questions:</strong> Avoid open-ended essays like <em>"Why do you think your plan works?"</em> Instead ask: <em>"Does your source account for inflation after 2024? Yes or no?"</em></li>
+              <li><strong>Set Traps for Your Next Speech:</strong> Don't argue during crossfire—extract a concession, say <em>"Thank you, that's clear,"</em> and bring it up in your next speech when they can't interrupt you.</li>
+              <li><strong>Stay Calm & Polite:</strong> Parent judges in BCFL reward confidence, eye contact, and respect. Never talk over your opponent.
+              Summary & Final Focus (Closing the Round)
+              <li><strong>Stop Introducing New Arguments:</strong> Late speeches are for narrowing the debate down to 2 main voting issues.
+              <li><strong>Write the Judge's Ballot:</strong> End your Final Focus by giving the judge two crystal-clear reasons why your side outweighs your opponent's best case.
+              The 45-Minute Weekly Prep Plan for Busy GPHS Students
+              <li><strong>Thursday Club (2:30–3:30 PM):</strong> Partner up, split Pro and Con research tasks, and run one live 15-minute practice crossfire or rebuttal drill.
+              <li><strong>20 Minutes at Home:</strong> Save 3–4 strong articles into a shared Google Doc, highlight the key statistic, and write a 2-sentence summary above each quote ("cutting cards").
+              <li><strong>Practice Out Loud:</strong> Read your constructive case into your phone's voice recorder once while timing yourself so you hit 3:50–4:00 smoothly without rushing.
+     <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Guilford Park High School Speech &amp; Debate Club</strong> • Thursdays 2:30–3:30 PM • Advisor: Mr. Robinson
+      </div>
+      <div>
+        Heads: Matthew Herman &amp; Denny Nebot • <a href="mailto:guilfordparkspeechanddebate@gmail.com" style="text-decoration: underline;">guilfordparkspeechanddebate@gmail.com</a>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-      <span>✦ The Guilford Park Chronicle • Guilford Park High School, Jessup, MD</span>
-      <span>Co-Owners: Denny Nebot &amp; Matthew Herman • Sponsor: Mr. Robinson</span>
-    </footer>
-  </div>
-  <script src="script.js"></script>
+  <script>
+    function selectTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('gphs-debate-theme', theme);
+      updateToggleButtonText(theme);
+      document.getElementById('theme-gate').classList.add('hidden');
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'linear' ? 'win95' : 'linear';
+      selectTheme(next);
+    }
+
+    function updateToggleButtonText(theme) {
+      const btn = document.getElementById('theme-toggle-btn');
+      btn.textContent = theme === 'linear' ? 'Switch to Win95' : 'Switch to Linear';
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('guilfordparkspeechanddebate@gmail.com').then(() => {
+        const status = document.getElementById('copy-status');
+        status.textContent = 'Copied to clipboard!';
+        setTimeout(() => { status.textContent = 'Click to email or use Copy button'; }, 2500);
+      });
+    }
+
+    let defaultSeconds = 240;
+    let remainingSeconds = 240;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(remainingSeconds);
+      display.classList.remove('warning', 'expired');
+      if (remainingSeconds === 0) display.classList.add('expired');
+      else if (remainingSeconds <= 30) display.classList.add('warning');
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('start-pause-btn');
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        btn.textContent = 'Resume';
+      } else {
+        if (remainingSeconds === 0) remainingSeconds = defaultSeconds;
+        isRunning = true;
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              isRunning = false;
+              btn.textContent = 'Start';
+              playChime();
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      remainingSeconds = defaultSeconds;
+      document.getElementById('start-pause-btn').textContent = 'Start';
+      updateTimerDisplay();
+    }
+
+    function setPreset(seconds, label, btnElement) {
+      document.querySelectorAll('#timer-presets .preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      defaultSeconds = seconds;
+      document.getElementById('timer-mode-label').textContent = label;
+      resetTimer();
+    }
+
+    function applyCustomTime() {
+      const mins = parseInt(document.getElementById('custom-min').value, 10) || 0;
+      const secs = parseInt(document.getElementById('custom-sec').value, 10) || 0;
+      const total = Math.max(5, mins * 60 + secs);
+      document.querySelectorAll('#timer-presets .preset-btn').forEach(b => b.classList.remove('active'));
+      defaultSeconds = total;
+      document.getElementById('timer-mode-label').textContent = `Custom Timer (${formatTime(total)})`;
+      resetTimer();
+    }
+
+    const topicsDB = {
+      pf: [
+        { res: "Resolved: The United States federal government should substantially increase regulations on artificial intelligence development.", pro: "Prevents deepfake misinformation, algorithmic bias, and safety risks before deployment.", con: "Slows domestic innovation, hurts small startups, and cedes global tech leadership." },
+        { res: "Resolved: The United States should replace means-tested welfare programs with a universal basic income (UBI).", pro: "Eliminates bureaucratic overhead, removes welfare cliffs, and gives families flexible financial stability.", con: "Prohibitively expensive, fuels inflation, and reduces labor force participation." },
+        { res: "Resolved: The United States federal government should ban targeted advertising on social media platforms.", pro: "Protects user privacy, curbs manipulative algorithms, and reduces teen mental health harms.", con: "Devastates small businesses that rely on affordable targeted ads and forces paid subscriptions." },
+        { res: "Resolved: High-speed rail investment should be prioritized over highway expansion in the Northeast Corridor.", pro: "Cuts carbon emissions, relieves chronic I-95 congestion, and boosts regional economic mobility.", con: "Massive upfront construction costs, land-use delays, and lower flexibility for suburban commuters." }
+      ],
+      ld: [
+        { res: "Resolved: Justice requires the recognition of animal rights.", pro: "Sentient beings share a moral capacity to suffer, obligating legal protections beyond property status.", con: "Rights require reciprocal moral agency; human welfare and medical progress take ethical priority." },
+        { res: "Resolved: In a democracy, civil disobedience is morally justified when laws are unjust.", pro: "Historical progress relies on peaceful resistance when institutional channels fail marginalized groups.", con: "Undermines the rule of law and democratic legitimacy if individuals selectively obey statutes." },
+        { res: "Resolved: Developing nations ought to prioritize environmental protection over rapid economic growth.", pro: "Climate disasters disproportionately harm developing populations and destroy long-term habitability.", con: "Immediate poverty reduction, healthcare, and energy access are moral imperatives for lifting millions out of poverty." }
+      ],
+      school: [
+        { res: "Resolved: Public high schools should adopt a four-day instructional week.", pro: "Reduces student burnout, lowers district transportation/utility costs, and improves teacher retention.", con: "Creates childcare burdens for working parents and reduces total instructional hours for AP/STEM courses." },
+        { res: "Resolved: Standardized testing should be eliminated from undergraduate college admissions.", pro: "Reduces socioeconomic disparities and shifts focus to sustained GPA and extracurricular impact.", con: "Grade inflation makes GPAs hard to compare across high schools; test scores highlight high-potential students from under-resourced schools." },
+        { res: "Resolved: Public high schools should implement bell-to-bell smartphone bans during the school day.", pro: "Improves classroom focus, boosts test scores, and restores face-to-face social interaction.", con: "Prevents students from using personal productivity tools and creates parent-student communication anxiety." }
+      ],
+      fun: [
+        { res: "Resolved: A hot dog is legally and culinarily a sandwich.", pro: "Meets the structural definition: protein and toppings enclosed by a sliced bread vessel.", con: "A hinged single-piece roll constitutes a distinct culinary category alongside tacos and subs." },
+        { res: "Resolved: Time travel to the past should be strictly outlawed if invented.", pro: "Even minor butterfly-effect alterations threaten the existence of the present timeline.", con: "Historical preservation, disaster prevention, and scientific verification offer immeasurable value." },
+        { res: "Resolved: Homework should be replaced entirely with project-based classwork.", pro: "Eliminates late-night stress, promotes equity for students with after-school jobs, and curbs AI copying.", con: "Independent practice is essential for mastering math, languages, and college-level self-discipline." }
+      ]
+    };
+
+    const formatLabels = {
+      pf: "Public Forum • Practice Resolution",
+      ld: "Lincoln-Douglas • Value Resolution",
+      school: "Policy & Education • Practice Resolution",
+      fun: "Spar / Impromptu • Warmup Topic"
+    };
+
+    let lastIndex = -1;
+
+    function generateTopic() {
+      const cat = document.getElementById('topic-category').value;
+      const list = topicsDB[cat];
+      let idx = Math.floor(Math.random() * list.length);
+      if (idx === lastIndex && list.length > 1) idx = (idx + 1) % list.length;
+      lastIndex = idx;
+
+      const item = list[idx];
+      document.getElementById('topic-format-tag').textContent = formatLabels[cat];
+      document.getElementById('topic-resolution').textContent = item.res;
+      document.getElementById('topic-pro').textContent = item.pro;
+      document.getElementById('topic-con').textContent = item.con;
+    }
+    function openGuideModal() {
+      document.getElementById('guide-modal').classList.add('open');
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guide-modal').classList.remove('open');
+    }
+
+    function switchGuideTab(tabId, btnEl) {
+      document.querySelectorAll('.guide-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.guide-tabs .preset-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
+    }
+    document.getElementById('guide-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'guide-modal') {
+        closeGuideModal();
+      }
+    });
+  </script>
 </body>
 </html>
