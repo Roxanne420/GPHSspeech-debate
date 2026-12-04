@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Guilford Park Chronicle | GPHS Speech & Debate Club</title>
+  <meta name="description" content="Official publication and club hub of the Guilford Park High School (GPHS) Speech & Debate Club in Jessup, MD." />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-dateline">
+      <span>Vol. IV • Guilford Park High School</span>
+      <span id="liveDate">Jessup, Maryland</span>
+      <span>Official Club Edition</span>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-kicker">Guilford Park High School • Howard County, MD</div>
+      <h1>GPHS Speech & Debate</h1>
+      <div class="masthead-sub">
+        <span>Est. 2023 • Panthers Forensics</span>
+        <span>Faculty Sponsor: Mr. Robinson</span>
+        <span>IG: @gphs_speechanddebate</span>
+      </div>
+    </header>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#events">I. Events</a></li>
+        <li><a href="#timer">II. Round Timer</a></li>
+        <li><a href="#schedule">III. Docket</a></li>
+        <li><a href="#leadership">IV. Masthead</a></li>
+        <li><a href="#join">V. Join</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="edition-btn" id="themeToggle">Newsprint Mode</button>
+        <a href="https://tabroom.com" target="_blank" class="btn-ink btn-sm">Tabroom ↗</a>
+      </div>
+    </nav>
+    <main>
+      <div class="front-page">
+        <article class="lead-article">
+          <div class="press-stamp">Open Enrollment • All Grades Welcome</div>
+          <h2>Sharp Minds, Bold Voices: Guilford Park Debate Opens Floor to New Speakers</h2>
+          <div class="byline">By The GPHS Forensics Editorial Board • Jessup, Maryland</div>
+          <p class="drop-cap">Whether you thrive on fast-paced policy clashes, ethical philosophy, legislative procedure, or persuasive public speaking, Guilford Park High School’s Speech & Debate team offers a competitive stage for every voice. No prior debate experience is necessary—our veteran captains train novices from your very first round.</p>
+          <div class="cta-row">
+            <a href="#join" class="btn-ink">Join the Roster</a>
+            <a href="#events" class="btn-outline">Read Event Guide</a>
+          </div>
+        </article>
+
+        <aside class="bulletin-box">
+          <h3>Club Dispatch</h3>
+          <div class="bulletin-item"><span>Weekly Assembly</span><strong>[Day, e.g., Wednesdays @ 2:45 PM]</strong></div>
+          <div class="bulletin-item"><span>Chambers Location</span><strong>[Room #, e.g., Room B204]</strong></div>
+          <div class="bulletin-item"><span>Faculty Advisor</span><strong>Mr. Robinson</strong></div>
+          <div class="bulletin-item"><span>Official Updates</span><strong><a href="https://instagram.com" target="_blank">@gphs_speechanddebate</a></strong></div>
+        </aside>
+      </div>
+
+      <section id="events">
+        <div class="section-head"><h2>I. Events & Formats</h2><span>Select a discipline</span></div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab(event, 'pf')">Public Forum (PF)</button>
+          <button class="tab-btn" onclick="openTab(event, 'ld')">Lincoln-Douglas (LD)</button>
+          <button class="tab-btn" onclick="openTab(event, 'congress')">Congressional Debate</button>
+          <button class="tab-btn" onclick="openTab(event, 'speech')">Speech & Interp</button>
+        </div>
+
+        <div id="pf" class="event-panel active">
+          <h3>Public Forum Debate (2 vs. 2)</h3>
+          <p>Partner-based debate centered on current events and real-world policy questions. Topics rotate monthly, making PF ideal for beginners who enjoy teamwork and evidence research.</p>
+          <div class="meta-strip"><span>PARTNER (2V2)</span><span>•</span><span>CURRENT EVENTS</span><span>•</span><span>NOVICE FRIENDLY</span></div>
+        </div>
+        <div id="ld" class="event-panel">
+          <h3>Lincoln-Douglas Debate (1 vs. 1)</h3>
+          <p>One-on-one clash of values, ethics, and philosophy. Competitors defend both sides of a moral resolution using logic and real-world case studies.</p>
+          <div class="meta-strip"><span>SOLO (1V1)</span><span>•</span><span>ETHICS & PHILOSOPHY</span></div>
+        </div>
+        <div id="congress" class="event-panel">
+          <h3>Congressional Debate</h3>
+          <p>A legislative simulation of the U.S. Congress. Students write and debate bills in chambers of 12–20 peers using parliamentary procedure.</p>
+          <div class="meta-strip"><span>CHAMBER ASSEMBLY</span><span>•</span><span>LEGISLATION & ORATORY</span></div>
+        </div>
+        <div id="speech" class="event-panel">
+          <h3>Speech & Interpretation</h3>
+          <p>Individual public speaking and performance events, including Original Oratory, Extemporaneous Speaking, and Dramatic/Humorous Interpretation.</p>
+          <div class="meta-strip"><span>INDIVIDUAL</span><span>•</span><span>RHETORIC & PERFORMANCE</span></div>
+        </div>
+      </section>
+      <section id="timer">
+        <div class="section-head"><h2>II. Official Round Chronometer</h2><span>Practice Timer</span></div>
+        <div class="timer-press-box">
+          <div class="timer-presets">
+            <button class="preset-btn" onclick="setTimer(240, 'PF Speech (4:00)')">PF Speech (4:00)</button>
+            <button class="preset-btn" onclick="setTimer(180, 'Crossfire / Prep (3:00)')">Prep / Crossfire (3:00)</button>
+            <button class="preset-btn" onclick="setTimer(120, 'Final Focus (2:00)')">Final Focus (2:00)</button>
+            <button class="preset-btn" onclick="setTimer(360, 'LD 1AC (6:00)')">LD 1AC (6:00)</button>
+            <button class="preset-btn" onclick="setTimer(420, 'LD 1NC (7:00)')">LD 1NC (7:00)</button>
+          </div>
+          <div id="timerLabel" class="timer-label">PF Speech (4:00)</div>
+          <div class="timer-display" id="timerDisplay">04:00</div>
+          <div class="timer-controls">
+            <button class="btn-ink" onclick="startTimer()">Start</button>
+            <button class="btn-outline" onclick="pauseTimer()">Pause</button>
+            <button class="btn-outline" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule">
+        <div class="section-head"><h2>III. Tournament Docket</h2><span>Verify on Tabroom.com</span></div>
+        <div class="docket-row">
+          <div class="docket-date">[JAN 16, 2027]</div>
+          <div><strong>[Tournament Name #1]</strong><p class="muted-text">Location: [Host High School] • Events: PF, LD, Congress, Speech</p></div>
+          <a href="https://tabroom.com" target="_blank" class="btn-outline btn-sm">Tabroom ↗</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-date">[FEB 06, 2027]</div>
+          <div><strong>[Tournament Name #2]</strong><p class="muted-text">Location: [Host High School] • Deadline: [Date]</p></div>
+          <a href="https://tabroom.com" target="_blank" class="btn-outline btn-sm">Tabroom ↗</a>
+        </div>
+      </section>
+
+      <section id="leadership">
+        <div class="section-head"><h2>IV. Club Masthead</h2><span>Advisor & Captains</span></div>
+        <div class="columns-3">
+          <div class="col-card"><span class="role">Faculty Sponsor</span><h4>Mr. Robinson</h4><p class="muted-text">Room [Insert Room #]</p></div>
+          <div class="col-card"><span class="role">President / Captain</span><h4>[Your Name Here]</h4><p class="muted-text">Division: [e.g., Public Forum]</p></div>
+          <div class="col-card"><span class="role">Vice President</span><h4>[Officer Name Here]</h4><p class="muted-text">Division: [e.g., Lincoln-Douglas]</p></div>
+        </div>
+      </section>
+
+      <section id="join" class="no-border">
+        <div class="section-head"><h2>V. Join the Roster</h2><span>Submit Inquiry</span></div>
+        <div class="form-box">
+          <form onsubmit="handleJoin(event)">
+            <div class="form-group"><label for="studentName">Full Name</label><input type="text" id="studentName" placeholder="Jordan Taylor" required /></div>
+            <div class="form-group"><label for="grade">Grade</label><select id="grade"><option>9th Grade</option><option>10th Grade</option><option>11th Grade</option><option>12th Grade</option></select></div>
+            <div class="form-group"><label for="interest">Preferred Division</label><select id="interest"><option>Undecided — Brand New</option><option>Public Forum</option><option>Lincoln-Douglas</option><option>Congress</option><option>Speech & Interp</option></select></div>
+            <button type="submit" class="btn-ink btn-full">Submit Interest</button>
+            <p id="formFeedback" class="form-feedback"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Guilford Park High School Speech & Debate</strong> • 8500 Ridgelys Run Rd, Jessup, MD 20794</p>
+      <p class="footer-links">Instagram: <a href="https://instagram.com" target="_blank">@gphs_speechanddebate</a> • School: <a href="https://hcpss.org" target="_blank">gphs.hcpss.org</a></p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
