@@ -1,223 +1,205 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Guilford Park Chronicle | GPHS Speech & Debate</title>
-  <meta name="description" content="Official editorial journal and Maryland Tabroom docket for the Guilford Park High School Speech & Debate Club." />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1c1e21;
+      color: #1a1b1c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .glow-bg {
+      position: fixed; top: -10%; left: 50%; transform: translateX(-50%);
+      width: 80vw; height: 45vh; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, rgba(246,244,239,0.11) 0%, transparent 70%);
+    }
+    .sheet {
+      position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;
+      background: #f6f4ef; border: 1px solid #d5d0c5;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.6);
+    }
+    a { color: inherit; text-decoration: none; }
+    .top-bar {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      padding: 0.6rem 2rem; background: #edeae2; border-bottom: 1px solid #d5d0c5;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: #5c5e61;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 1rem; padding: 1.35rem 2rem; border-bottom: 1px solid #d5d0c5;
+    }
+    .logo { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 600; }
+    nav { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; font-size: 0.85rem; font-weight: 600; }
+    .nav-btn { border: 1px solid #1a1b1c; padding: 0.35rem 0.8rem; font-size: 0.78rem; }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; border-bottom: 1px solid #d5d0c5; }
+    .hero-left { padding: 2.75rem 2.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: #5c5e61; margin-bottom: 0.75rem; }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.12; margin-bottom: 1rem; }
+    .hero-left p { color: #55575a; margin-bottom: 1.5rem; }
+    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .btn-dark { background: #202224; color: #f6f4ef; padding: 0.7rem 1.3rem; font-size: 0.82rem; font-weight: 600; border: none; cursor: pointer; display: inline-block; }
+    .btn-line { border: 1px solid #c8c3b8; padding: 0.7rem 1.3rem; font-size: 0.82rem; font-weight: 600; display: inline-block; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 1.2rem; border-top: 1px solid #d5d0c5; font-size: 0.8rem; }
+    .meta-grid span { display: block; font-size: 0.68rem; font-weight: 700; color: #5c5e61; }
+
+    .hero-dark {
+      position: relative; background: #202224; color: #f6f4ef; padding: 2.75rem 2.25rem;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .orb {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 320px; height: 320px; pointer-events: none;
+      background: radial-gradient(circle, rgba(246,244,239,0.16) 0%, transparent 70%);
+    }
+    .hero-dark-inner { position: relative; z-index: 1; }
+    .hero-dark h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 400; line-height: 1.2; margin: 0.6rem 0 0.8rem; }
+    .hero-dark p { font-size: 0.9rem; opacity: 0.82; margin-bottom: 1.4rem; }
+    .btn-cream { background: #f6f4ef; color: #202224; padding: 0.65rem 1.2rem; font-size: 0.8rem; font-weight: 700; display: inline-block; border: none; cursor: pointer; }
+    .sec { padding: 2.5rem 2rem; border-bottom: 1px solid #d5d0c5; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+    .sec-head h2 { font-family: 'Fraunces', serif; font-size: 1.65rem; font-weight: 400; }
+    .sec-head span { font-size: 0.82rem; color: #5c5e61; }
+
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .tab-btn { background: transparent; border: 1px solid #c8c3b8; color: #5c5e61; padding: 0.5rem 1rem; font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: #202224; color: #f6f4ef; border-color: #202224; }
+    .event-panel { display: none; border: 1px solid #d5d0c5; background: #edeae2; padding: 1.5rem; }
+    .event-panel.active { display: block; }
+    .event-panel h3 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 0.4rem; }
+
+    .cards-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #d5d0c5; border: 1px solid #d5d0c5; }
+    .card { background: #f6f4ef; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 400; margin: 0.4rem 0 0.6rem; }
+    .card p { font-size: 0.86rem; color: #55575a; margin-bottom: 1rem; }
+    .link-ul { font-size: 0.8rem; font-weight: 700; border-bottom: 1px solid #1a1b1c; align-self: flex-start; }
+
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .timer-box { position: relative; background: #202224; color: #f6f4ef; padding: 2.5rem 2rem; text-align: center; overflow: hidden; }
+    .presets, .controls { position: relative; z-index: 1; display: flex; gap: 0.45rem; justify-content: center; flex-wrap: wrap; }
+    .preset-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #f6f4ef; padding: 0.35rem 0.7rem; font-size: 0.76rem; cursor: pointer; }
+    .timer-num { position: relative; z-index: 1; font-family: 'Fraunces', serif; font-size: 3.5rem; margin: 0.5rem 0 1.2rem; }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.35); color: #f6f4ef; padding: 0.65rem 1.2rem; font-size: 0.8rem; cursor: pointer; }
+
+    .join-box { padding: 2.5rem 2rem; }
+    .join-box h3 { font-family: 'Fraunces', serif; font-size: 1.65rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .join-box input, .join-box select { width: 100%; padding: 0.65rem 0.8rem; margin-bottom: 0.65rem; background: #edeae2; border: 1px solid #d5d0c5; font-family: inherit; }
+    footer { padding: 1.2rem 2rem; background: #edeae2; border-top: 1px solid #d5d0c5; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: #5c5e61; }
+
+    @media (max-width: 820px) { .hero, .bottom-grid, .meta-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <div class="slate-glow"></div>
-
-  <div class="editorial-frame">
-    <!-- TOP UTILITY BAR -->
-    <div class="top-strip">
+  <div class="glow-bg"></div>
+  <div class="sheet">
+    <div class="top-bar">
       <span>✦ GUILFORD PARK HIGH SCHOOL • JESSUP, MD</span>
-      <span id="liveDate">WINTER 2026–2027 EDITION</span>
-      <span>CO-OWNERS: D. NEBOT &amp; M. HERMAN</span>
+      <span>2026–2027 SEASON EDITION</span>
+      <span>CO-OWNERS: DENNY NEBOT &amp; MATTHEW HERMAN</span>
     </div>
-
-    <!-- CLEAN EDITORIAL HEADER -->
-    <header class="site-header">
-      <a href="#" class="brand-mark">
-        <span class="sparkle">✦</span>
-        <span>The Guilford Park Chronicle</span>
-      </a>
-      <nav class="nav-menu">
-        <a href="#circuit">Maryland Circuit</a>
+    <header>
+      <a href="#" class="logo">✦ The Guilford Park Chronicle</a>
+      <nav>
+        <a href="#circuit">MD Circuit</a>
         <a href="#divisions">Divisions</a>
         <a href="#timer">Timer</a>
         <a href="#roster">Join</a>
-        <a href="https://tabroom.com" target="_blank" class="nav-pill">Tabroom ↗</a>
+        <a href="https://tabroom.com" target="_blank" class="nav-btn">Tabroom ↗</a>
       </nav>
     </header>
-    <!-- SPLIT HERO (Editorial Paper + Dark Glow Feature) -->
-    <section class="hero-grid">
+    <section class="hero">
       <div class="hero-left">
-        <span class="eyebrow">GPHS SPEECH &amp; DEBATE • SPONSOR: MR. ROBINSON</span>
-        <h1>Where sharp arguments meet thoughtful speech.</h1>
-        <p>Welcome to Guilford Park High School’s Speech &amp; Debate journal. Follow upcoming Maryland Tabroom tournaments, explore competitive formats, and join our roster—no prior experience required.</p>
-        <div class="hero-actions">
-          <a href="#roster" class="btn-dark">Join the Team</a>
-          <a href="#circuit" class="btn-line">View MD Schedule</a>
+        <div>
+          <span class="tag">GPHS SPEECH &amp; DEBATE • FACULTY SPONSOR: MR. ROBINSON</span>
+          <h1>Where sharp arguments meet thoughtful speech.</h1>
+          <p>Official journal of Guilford Park High School’s Speech &amp; Debate Club. Track upcoming Maryland Tabroom tournaments, explore event formats, and join our roster—no experience required.</p>
+          <div class="btn-row">
+            <a href="#roster" class="btn-dark">Join the Team</a>
+            <a href="#circuit" class="btn-line">View MD Schedule</a>
+          </div>
         </div>
-        <div class="hero-meta">
+        <div class="meta-grid">
           <div><span>MEETINGS</span><strong>[Day, e.g., Wednesdays @ 2:45 PM]</strong></div>
           <div><span>CHAMBERS</span><strong>Room [Insert Room #]</strong></div>
           <div><span>INSTAGRAM</span><strong><a href="https://instagram.com" target="_blank">@gphs_speechanddebate</a></strong></div>
         </div>
       </div>
-
-      <!-- DARK CHARCOAL SPOTLIGHT BLOCK WITH RADIAL GLOW -->
-      <div class="hero-right-dark">
-        <div class="glow-orb"></div>
-        <div class="dark-card-content">
-          <span class="dark-tag">✦ NEXT MARYLAND TABROOM STOP</span>
+      <div class="hero-dark">
+        <div class="orb"></div>
+        <div class="hero-dark-inner">
+          <span class="tag" style="color:rgba(246,244,239,0.7);">✦ NEXT MARYLAND TABROOM STOP</span>
           <h2>BCFL #4 at Reservoir High School</h2>
           <p>Fulton, MD • December 19, 2026. Open to GPHS competitors in Public Forum, Lincoln-Douglas, Student Congress, and Individual Speech.</p>
-          <a href="https://tabroom.com" target="_blank" class="btn-light">Open BCFL Circuit ↗</a>
+          <a href="https://tabroom.com" target="_blank" class="btn-cream">Open BCFL Circuit ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- DIVISIONS GRID (3-Column Editorial Cards like Reference) -->
-    <section id="divisions" class="grid-section">
-      <div class="section-top">
-        <h2>Competitive Divisions</h2>
-        <span>Select a category to read format details</span>
+    <section id="divisions" class="sec">
+      <div class="sec-head"><h2>Competitive Divisions</h2><span>Click a format to view details</span></div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event,'pf')">Public Forum (2v2)</button>
+        <button class="tab-btn" onclick="openTab(event,'ld')">Lincoln-Douglas (1v1)</button>
+        <button class="tab-btn" onclick="openTab(event,'congress')">Congressional Debate</button>
+        <button class="tab-btn" onclick="openTab(event,'speech')">Speech &amp; Interp</button>
       </div>
-
-      <div class="tabs-bar">
-        <button class="tab-btn active" onclick="openTab(event, 'pf')">Public Forum (2v2)</button>
-        <button class="tab-btn" onclick="openTab(event, 'ld')">Lincoln-Douglas (1v1)</button>
-        <button class="tab-btn" onclick="openTab(event, 'congress')">Congressional Debate</button>
-        <button class="tab-btn" onclick="openTab(event, 'speech')">Speech &amp; Interp</button>
-      </div>
-
-      <div id="pf" class="event-panel active">
-        <div class="panel-split">
-          <div>
-            <h3>Public Forum Debate</h3>
-            <p>Partner-based debate centered on current events and real-world policy questions. Topics rotate monthly, making PF ideal for beginners who enjoy teamwork, evidence research, and accessible persuasion.</p>
-          </div>
-          <div class="panel-dark-tile">
-            <span class="tile-icon">✦</span>
-            <strong>2 vs. 2 Format</strong>
-            <span>Current Events &amp; Policy</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="ld" class="event-panel">
-        <div class="panel-split">
-          <div>
-            <h3>Lincoln-Douglas Debate</h3>
-            <p>One-on-one clash of values, ethics, and political philosophy. Competitors defend both sides of a moral resolution using logical frameworks and real-world case studies.</p>
-          </div>
-          <div class="panel-dark-tile">
-            <span class="tile-icon">✦</span>
-            <strong>1 vs. 1 Format</strong>
-            <span>Ethics &amp; Value Philosophy</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="congress" class="event-panel">
-        <div class="panel-split">
-          <div>
-            <h3>Congressional Debate</h3>
-            <p>A legislative simulation modeled on the U.S. Congress. Students write and debate actual bills and resolutions in chambers of 12–20 peers using parliamentary procedure.</p>
-          </div>
-          <div class="panel-dark-tile">
-            <span class="tile-icon">✦</span>
-            <strong>Chamber Assembly</strong>
-            <span>Legislation &amp; 3-Min Speeches</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="speech" class="event-panel">
-        <div class="panel-split">
-          <div>
-            <h3>Speech &amp; Interpretation</h3>
-            <p>Individual public speaking and performance events, including Original Oratory, Extemporaneous Speaking, and Dramatic or Humorous Interpretation.</p>
-          </div>
-          <div class="panel-dark-tile">
-            <span class="tile-icon">✦</span>
-            <strong>Solo Showcase</strong>
-            <span>Oratory, Extemp &amp; Interp</span>
-          </div>
-        </div>
-      </div>
+      <div id="pf" class="event-panel active"><h3>Public Forum Debate (2v2)</h3><p>Partner debate on current events and policy resolutions. Topics rotate monthly, making PF ideal for beginners who enjoy teamwork and evidence research.</p></div>
+      <div id="ld" class="event-panel"><h3>Lincoln-Douglas Debate (1v1)</h3><p>One-on-one clash of values, ethics, and political philosophy using logical frameworks and real-world case studies.</p></div>
+      <div id="congress" class="event-panel"><h3>Congressional Debate</h3><p>Mock U.S. Congress—write bills, give 3-minute speeches, and debate legislation in chambers of 12–20 peers.</p></div>
+      <div id="speech" class="event-panel"><h3>Speech &amp; Interpretation</h3><p>Original Oratory, Extemporaneous Speaking, and Dramatic/Humorous Interpretation.</p></div>
     </section>
-    <!-- MARYLAND TABROOM DOCKET -->
-    <section id="circuit" class="grid-section">
-      <div class="section-top">
-        <h2>Upcoming Maryland Debates on Tabroom</h2>
-        <span>2026–2027 BCFL &amp; Regional Schedule</span>
-      </div>
 
+    <section id="circuit" class="sec">
+      <div class="sec-head"><h2>Upcoming Maryland Debates on Tabroom</h2><span>2026–2027 BCFL &amp; Regional Schedule</span></div>
       <div class="cards-4">
-        <article class="journal-card">
-          <span class="card-date">DEC 19, 2026</span>
-          <h3>BCFL #4 at Reservoir High School</h3>
-          <p>Fulton, MD • Howard County league tournament across PF, LD, Congress, and Speech.</p>
-          <a href="https://tabroom.com" target="_blank" class="text-link">Tabroom Details ↗</a>
-        </article>
-
-        <article class="journal-card">
-          <span class="card-date">JAN 23, 2027</span>
-          <h3>BCFL #5 Winter League Meet</h3>
-          <p>Maryland Host Site • Mid-winter circuit tournament on new January/February topics.</p>
-          <a href="https://tabroom.com" target="_blank" class="text-link">Tabroom Details ↗</a>
-        </article>
-
-        <article class="journal-card">
-          <span class="card-date">FEB 20, 2027</span>
-          <h3>BCFL #6 at Centennial High School</h3>
-          <p>Ellicott City, MD • Final regular-season Howard County tournament before Metrofinals.</p>
-          <a href="https://tabroom.com" target="_blank" class="text-link">Tabroom Details ↗</a>
-        </article>
-
-        <article class="journal-card">
-          <span class="card-date">MAR 13, 2027</span>
-          <h3>BCFL Metrofinals (NCFL Qualifier)</h3>
-          <p>Loyola Blakefield, Towson, MD • State championship qualifier for Grand Nationals.</p>
-          <a href="https://tabroom.com" target="_blank" class="text-link">MD Tabroom Portal ↗</a>
-        </article>
+        <article class="card"><span class="tag">DEC 19, 2026</span><h3>BCFL #4 at Reservoir High School</h3><p>Fulton, MD • Howard County league tournament across PF, LD, Congress, and Speech.</p><a href="https://tabroom.com" target="_blank" class="link-ul">Tabroom Details ↗</a></article>
+        <article class="card"><span class="tag">JAN 23, 2027</span><h3>BCFL #5 Winter League Meet</h3><p>Maryland Host Site • Mid-winter circuit tournament on new Jan/Feb resolutions.</p><a href="https://tabroom.com" target="_blank" class="link-ul">Tabroom Details ↗</a></article>
+        <article class="card"><span class="tag">FEB 20, 2027</span><h3>BCFL #6 at Centennial High School</h3><p>Ellicott City, MD • Final regular-season Howard County meet before Metrofinals.</p><a href="https://tabroom.com" target="_blank" class="link-ul">Tabroom Details ↗</a></article>
+        <article class="card"><span class="tag">MAR 13, 2027</span><h3>BCFL Metrofinals (NCFL Qualifier)</h3><p>Loyola Blakefield, Towson, MD • State championship qualifier for Grand Nationals.</p><a href="https://tabroom.com" target="_blank" class="link-ul">MD Tabroom Portal ↗</a></article>
       </div>
     </section>
 
-    <!-- BOTTOM SPLIT: DARK GLOW TIMER + ROSTER SIGNUP -->
-    <section id="timer" class="split-bottom">
-      <div class="timer-dark-box">
-        <div class="glow-orb"></div>
-        <span class="dark-tag">✦ PRACTICE ROUND CHRONOMETER</span>
-        <div class="timer-presets">
-          <button class="preset-btn" onclick="setTimer(240, 'PF Speech (4:00)')">PF 4:00</button>
-          <button class="preset-btn" onclick="setTimer(180, 'Crossfire / Prep (3:00)')">Prep 3:00</button>
-          <button class="preset-btn" onclick="setTimer(120, 'Final Focus (2:00)')">Focus 2:00</button>
-          <button class="preset-btn" onclick="setTimer(360, 'LD 1AC (6:00)')">LD 6:00</button>
+    <div class="bottom-grid">
+      <section id="timer" class="timer-box">
+        <div class="orb"></div>
+        <span class="tag" style="color:rgba(246,244,239,0.7);">✦ PRACTICE ROUND CHRONOMETER</span>
+        <div class="presets">
+          <button class="preset-btn" onclick="setTimer(240,'PF Speech (4:00)')">PF 4:00</button>
+          <button class="preset-btn" onclick="setTimer(180,'Crossfire / Prep (3:00)')">Prep 3:00</button>
+          <button class="preset-btn" onclick="setTimer(120,'Final Focus (2:00)')">Focus 2:00</button>
+          <button class="preset-btn" onclick="setTimer(360,'LD 1AC (6:00)')">LD 6:00</button>
         </div>
-        <div id="timerLabel" class="timer-label">PF Speech (4:00)</div>
-        <div class="timer-display" id="timerDisplay">04:00</div>
-        <div class="timer-controls">
-          <button class="btn-light" onclick="startTimer()">Start</button>
-          <button class="btn-dark-outline" onclick="pauseTimer()">Pause</button>
-          <button class="btn-dark-outline" onclick="resetTimer()">Reset</button>
+        <div id="timerLabel" style="position:relative;z-index:1;margin-top:1rem;font-size:0.8rem;opacity:0.75;">PF Speech (4:00)</div>
+        <div class="timer-num" id="timerDisplay">04:00</div>
+        <div class="controls">
+          <button class="btn-cream" onclick="startTimer()">Start</button>
+          <button class="btn-ghost" onclick="pauseTimer()">Pause</button>
+          <button class="btn-ghost" onclick="resetTimer()">Reset</button>
         </div>
-      </div>
+      </section>
 
-      <div id="roster" class="roster-box">
-        <span class="eyebrow">JOIN THE ROSTER</span>
+      <section id="roster" class="join-box">
+        <span class="tag">JOIN THE ROSTER</span>
         <h3>Step up to the podium.</h3>
-        <p>Led by Co-Owners <strong>Denny Nebot</strong> &amp; <strong>Matthew Herman</strong>, with Faculty Sponsor <strong>Mr. Robinson</strong>.</p>
+        <p style="font-size:0.9rem;color:#55575a;margin-bottom:1.1rem;">Co-Owners: <strong>Denny Nebot</strong> &amp; <strong>Matthew Herman</strong> • Sponsor: <strong>Mr. Robinson</strong></p>
         <form onsubmit="handleJoin(event)">
           <input type="text" id="studentName" placeholder="Full Name" required />
-          <select id="grade">
-            <option>9th Grade (Freshman)</option>
-            <option>10th Grade (Sophomore)</option>
-            <option>11th Grade (Junior)</option>
-            <option>12th Grade (Senior)</option>
-          </select>
-          <select id="interest">
-            <option>Undecided — Brand New</option>
-            <option>Public Forum (2v2)</option>
-            <option>Lincoln-Douglas (1v1)</option>
-            <option>Congressional Debate</option>
-            <option>Speech &amp; Interp</option>
-          </select>
-          <button type="submit" class="btn-dark btn-full">Submit Interest</button>
-          <p id="formFeedback" class="form-feedback"></p>
+          <select id="grade"><option>9th Grade</option><option>10th Grade</option><option>11th Grade</option><option>12th Grade</option></select>
+          <select id="interest"><option>Undecided — Brand New</option><option>Public Forum (2v2)</option><option>Lincoln-Douglas (1v1)</option><option>Congressional Debate</option><option>Speech &amp; Interp</option></select>
+          <button type="submit" class="btn-dark" style="width:100%;">Submit Interest</button>
+          <p id="formFeedback" style="margin-top:0.7rem;font-size:0.82rem;font-weight:700;"></p>
         </form>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <footer class="site-footer">
+    <footer>
       <span>✦ The Guilford Park Chronicle • Guilford Park High School, Jessup, MD</span>
       <span>Co-Owners: Denny Nebot &amp; Matthew Herman • Sponsor: Mr. Robinson</span>
     </footer>
@@ -225,4 +207,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
